@@ -1,0 +1,10 @@
+{
+  "key": "turbosms",
+  "name": "TurboSMS",
+  "version": "1.0.0",
+  "api": 1,
+  "app": ">=0.1.0",
+  "description": "SMS notifications through the TurboSMS gateway: templates, status automation, delivery log and account balance.",
+  "migrations": ["001_init.sql"],
+  "uninstall": "uninstall.sql"
+}

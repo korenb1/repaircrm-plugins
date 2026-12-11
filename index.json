@@ -1,0 +1,14 @@
+{
+  "api": 1,
+  "plugins": [
+    {
+      "key": "turbosms",
+      "name": "TurboSMS",
+      "version": "1.0.0",
+      "description": "SMS notifications through the TurboSMS gateway: templates, status automation, delivery log and account balance.",
+      "repo": "korenb1/repaircrm-plugins",
+      "ref": "turbosms-v1.0.0",
+      "path": "turbosms"
+    }
+  ]
+}
