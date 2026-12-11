@@ -6,18 +6,17 @@ Settings → Plugins.
 
 ## Installing a plugin
 
-Plugins are installed per environment by the core repo's `plugins.lock.json`,
-never by this repo. In the core repo:
+Install and remove plugins in RepairCRM under **Settings → Plugins**. The
+request is stored in the database and applied by the environment's deploy:
 
-```bash
-npm run plugins:add -- turbosms turbosms-v1.0.0   # pin + write lock entry
-npm run plugins:sync                               # fetch, register, migrate
-npm run build
-```
+| Environment | Follows | Applied by |
+|---|---|---|
+| staging | `develop` branch of this repo | autodeploy, within ~1 minute; every push to `develop` redeploys installed plugins |
+| prod | release tags `<key>-v<version>` | the in-app updater (DB snapshot, automatic restore on failure) |
 
-Commit `plugins.lock.json` to the branch you deploy (`develop` → staging,
-`main` → prod). Deploys fetch exactly what the lock pins: a plugin added or
-updated here reaches no environment until its lock entry changes.
+Prod never installs an untagged commit. Updates of installed plugins appear
+in the update banner only after a new release tag is pushed, with that
+tag's changelog.
 
 ## Plugin layout
 
@@ -42,11 +41,25 @@ Anything else is internal and may change without notice.
 
 ## Releasing
 
-1. Bump `version` in `<key>/plugin.json` and `index.json`.
+Work on `develop` (staging picks it up automatically). To release to prod:
+
+1. Bump `version` in `<key>/plugin.json` and in `index.json`.
 2. Migrations: add the next `NNN_*.sql` and list it in `plugin.json`. Never
    edit an applied migration — the installer refuses a changed checksum.
-3. Commit, then tag `<key>-v<version>` and push the tag.
-4. In the core repo: `npm run plugins:add -- <key> <key>-v<version>`.
+3. Merge `develop` into `main`.
+4. Create an **annotated** tag on `main`. Its message is the changelog shown
+   to admins in the update banner and the install dialog:
+
+   ```bash
+   git tag -a turbosms-v1.1.0     # editor opens: write the changelog
+   git push origin turbosms-v1.1.0
+   ```
+
+   A lightweight tag (`git tag <name>` without `-a`) works, but shows the
+   commit message instead of a changelog.
+
+Prod admins then see "TurboSMS 1.1.0" with that text and update from the
+banner.
 
 Name new tables `plugin_<key>_*` and log timeline events as
 `plugin:<key>:<kind>`. (TurboSMS predates this rule and keeps its original
