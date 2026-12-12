@@ -41,9 +41,23 @@ const server: PluginServer = {
   async saveSettings(admin, formData) {
     const sender = String(formData.get("sender") ?? "").trim();
     const apiKey = String(formData.get("apiKey") ?? "").trim();
-    const enabled = String(formData.get("enabled") ?? "") === "on";
+    // The on/off switch lives on the plugin card in core settings; keep the
+    // stored value unless the form still submits the field.
+    const enabledField = formData.get("enabled");
     const showBalance = String(formData.get("showBalance") ?? "") === "on";
     if (!sender || !apiKey) return { error: "required" };
+
+    let enabled = false;
+    if (enabledField === null) {
+      const { data: current } = await admin
+        .from("plugins")
+        .select("enabled")
+        .eq("key", TURBOSMS_PLUGIN_KEY)
+        .maybeSingle();
+      enabled = Boolean(current?.enabled);
+    } else {
+      enabled = String(enabledField) === "on";
+    }
 
     const { error } = await admin.from("plugins").upsert(
       {

@@ -352,16 +352,6 @@ export default function TurbosmsSettings({
       <Box component="form" action={formAction} sx={{ mt: 2, maxWidth: 520 }}>
         <input type="hidden" name="pluginKey" value={pluginKey} />
         <Stack spacing={2}>
-          <FormControlLabel
-            control={
-              <Checkbox
-                name="enabled"
-                value="on"
-                defaultChecked={plugin?.enabled ?? false}
-              />
-            }
-            label={P.enabled}
-          />
           <TextField
             name="sender"
             label={P.sender}
