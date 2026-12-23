@@ -14,7 +14,7 @@ import {
 const server: PluginServer = {
   key: TURBOSMS_PLUGIN_KEY,
   name: "TurboSMS",
-  version: "1.0.0",
+  version: "1.0.2",
 
   // Everything the settings panel renders. Queried here rather than in the
   // core settings page so core holds no TurboSMS knowledge.
